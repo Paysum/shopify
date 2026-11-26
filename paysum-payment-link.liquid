@@ -1,0 +1,9 @@
+{% assign paysum_url = '' %}
+{% assign paysum_scheme = paysum_url | slice: 0, 8 %}
+{% assign paysum_host = paysum_url | remove_first: 'https://' | split: '/' | first %}
+{% assign paysum_suffix = paysum_host | slice: -12, 12 %}
+{% if paysum_scheme == 'https://' %}
+  {% if paysum_host == 'checkout.paysum.io' or paysum_suffix == '.mypaysum.io' %}
+    <a class="button" href="{{ paysum_url | escape }}">Pay with PaySum</a>
+  {% endif %}
+{% endif %}
